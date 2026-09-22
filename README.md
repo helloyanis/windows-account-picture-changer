@@ -28,10 +28,12 @@ You cannot run this script on the current system. For more information about run
 You need to run this command :
 
 ```ps1
-Set-ExecutionPolicy -ExecutionPolicy Bypass
+Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
 ```
 
 After that, run the previous command again and it should work!
+
+*This will update the execution rights only for the current terminal session. To enable it for all sessions, remove `-Scope Process` from the command!*
 
 ## What this script does
 
