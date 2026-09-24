@@ -29,9 +29,9 @@ Write-Host "`e]8;;https://github.com/helloyanis/windows-account-picture-changer`
 # Get the user SID of the current user
 $payloadSid = ''
 try {
-    $payloadSid = (New-Object System.Security.Principal.NTAccount($env:UserName)).Translate([System.Security.Principal.SecurityIdentifier]).Value
+    $payloadSid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 } catch {
-    Write-Error "Failed to get the SID of the current user : $_ Are you running this on Windows?"
+    Write-Error "Failed to get the SID of the current user : $_"
     exit 1
 }
 $imgPath = ''
